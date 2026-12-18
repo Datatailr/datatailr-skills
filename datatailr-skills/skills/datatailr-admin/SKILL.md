@@ -86,6 +86,7 @@ These keys exist under `settings/` in the KV store. Use read commands freely; re
 | `image-retention` | Registry image cleanup policies per environment. `by_count` 1 deletes every older image, so users cannot roll back with `dt job rm` (see [datatailr-job-rollback](../datatailr-job-rollback/SKILL.md)) | `dt settings get image-retention` |
 | `audit` | Audit log retention (`retention_days`, default `365`, allowed 1 to 3650). Shortening it deletes older audit events within a minute | `dt settings get audit` |
 | `helpdesk` | HubSpot integration credentials | `dt settings get helpdesk` |
+| `source_*`, `extra_ca_bundle` | Install sources: Docker registry, PyPI index, APT repository URLs, usernames and the APT signing key. The tokens are the settings `source_<docker\|pypi\|apt\|files>_token`, which only admins read. Never print or ask for a token in chat | `dt settings get source_pypi_url` |
 
 For login, ACL, and autoscaler details, use the hard-gate rules above. User-facing documentation: `documentation/docs/admin/settings/index.md`.
 
