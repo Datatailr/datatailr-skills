@@ -13,7 +13,7 @@ import type { Engine } from './engine'
 export type Installation = { name: string; url: string; userName: string | null; hasPassword: boolean; file: string }
 
 // `jwt` is a secret: never print, show or store it.
-export type CliSession = { url: string; jwt: string }
+export type CliSession = { url: string; jwt: string; bearer?: boolean }
 
 const CLI_CONFIG = '~/.dt/remote_client/remote_client.cfg'
 const ENV_SUFFIX = '.env'
@@ -148,9 +148,10 @@ export async function readCliSession($: Engine): Promise<CliSession | null> {
   try {
     const config: unknown = JSON.parse(await $.fs.read(await resolveHome($, CLI_CONFIG)))
     if (typeof config !== 'object' || config === null) return null
-    const { base_url: baseUrl, jwt_cookie: jwt } = config as Record<string, unknown>
+    const { base_url: baseUrl, jwt_cookie, access_token } = config as Record<string, unknown>
+    const jwt = access_token || jwt_cookie
     if (typeof baseUrl !== 'string' || typeof jwt !== 'string' || baseUrl === '' || jwt === '') return null
-    return { url: normalizeUrl(baseUrl), jwt }
+    return { url: normalizeUrl(baseUrl), jwt, ...(access_token ? { bearer: true } : {}) }
   } catch {
     return null
   }

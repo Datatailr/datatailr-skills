@@ -148,7 +148,9 @@ export function createApi(
       if (current.url !== expected) throw new ApiError('network', null, OTHER_INSTALLATION)
 
       let url = `${current.url}/api/${command}/${sub}`
-      const headers: Record<string, string> = { Cookie: `${COOKIE_NAME}=${current.jwt}`, Accept: 'application/json' }
+      const headers: Record<string, string> = { Accept: 'application/json' }
+      if (current.bearer) headers.Authorization = `Bearer ${current.jwt}`
+      else headers.Cookie = `${COOKIE_NAME}=${current.jwt}`
       let body: string | undefined
       if (method === 'GET') {
         url += query(params)

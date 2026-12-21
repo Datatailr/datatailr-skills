@@ -113,9 +113,9 @@ chmod 600 ~/.datatailr/installations/*.env
   the installation needs MFA, the plugin uses the browser login and tells you
   why. It does not do this when the user name or password is wrong, or when the
   CLI cannot run.
-- If the file has no password, the plugin runs `datatailr login --device`. The
+- If the file has no password, the plugin runs `datatailr login --browser`. The
   pane shows an "Open in browser" link. Approve the login in the browser. The
-  code of the login expires after 15 minutes. To stop the browser login, press
+  login request expires after 10 minutes. To stop the browser login, press
   "Cancel". The pane then goes back to the installation before it, if the CLI
   still has its session.
 
@@ -286,14 +286,15 @@ it sends them to, and to nothing else.
 
 What it runs: only the `datatailr` CLI, from the `cliPath` option, from the
 `PATH` of Claude, or from the venv of the skills plugin. It runs
-`datatailr login` for a password login and `datatailr login --device` for a
-device login, each with the URL of the installation. It runs no other program
+`datatailr login` for a password login and `datatailr login --browser` for a
+browser login, each with the URL of the installation. It runs no other program
 and no shell.
 
 What it sends, and where:
 
 - HTTP requests to the API of the installation that the session file names,
-  `<base_url>/api/<command>/<subcommand>`, with the session token as a cookie.
+  `<base_url>/api/<command>/<subcommand>`, using a bearer token after browser
+  login or a session cookie after password login.
   The hosts are the installations you logged in to. It contacts no other host.
 - Explain sends the scrubbed facts, the error and the last 60 lines of the log
   of one item to the `haiku` model through Claude Code. It does so only when

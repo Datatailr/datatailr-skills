@@ -34,7 +34,7 @@ const MAX_MESSAGE = 300
 
 const BAD_CREDENTIALS = 'invalid username or password'
 // The CLI's two texts, and the server's code `expired_token`, which the CLI does not print today.
-const EXPIRED_CODE = /device authorization[^\n]*(?:expired|timed out)|expired_token/
+const EXPIRED_CODE = /(?:browser|device) authorization[^\n]*(?:expired|timed out)|expired_token/
 
 const cannotRun = (): LoginFailure => ({
   ok: false,
@@ -145,7 +145,7 @@ export async function loginWithDevice(
   try {
     // The variable wins over `--url` in the CLI, so both carry the same address.
     stream = $.process.spawn({
-      argv: [cli, 'login', '--device', '--url', target],
+      argv: [cli, 'login', '--browser', '--url', target],
       env: { DATATAILR_BASE_URL: target },
     })
     for (;;) {
